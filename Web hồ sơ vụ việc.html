@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hồ sơ vụ việc: Lứa gà của bác Hùng – Công nghệ 11</title>
+<style>
+:root{
+  --bg:#f6f7f8;--card:#ffffff;--ink:#111111;--mut:#555555;--line:#dcdcdc;
+  --soft:#f1f2f4;--acc:#111111;--on:#ffffff;
+  color-scheme:light;box-sizing:border-box;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+
+/* Thanh điều hướng căn giữa */
+nav{
+  position:sticky;top:0;z-index:10;
+  background:var(--card);border-bottom:1px solid var(--line);
+  display:flex;justify-content:center;gap:8px;
+  overflow-x:auto;padding:0 20px;
+}
+nav a{
+  white-space:nowrap;padding:16px 18px;
+  color:var(--mut);text-decoration:none;font-size:16px;font-weight:500;
+  border-bottom:3px solid transparent;transition:color .15s,border-color .15s;
+}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
+
+main{max-width:1020px;margin:0 auto;padding:32px 24px 72px}
+h1{font-size:32px;line-height:1.28;margin:0 0 12px;letter-spacing:-0.015em}
+h2{font-size:21px;line-height:1.35;margin:0 0 14px;font-weight:700}
+h3{font-size:17px;margin:18px 0 8px;font-weight:600}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}
+ul{margin:0 0 12px;padding-left:22px}li{margin-bottom:6px}
+.sub{color:var(--mut);font-size:18px;margin-bottom:24px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin:0 0 20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.note{background:var(--soft);border-left:4px solid var(--ink);padding:12px 16px;font-size:16px;color:var(--ink);margin-top:14px;border-radius:0 6px 6px 0}
+
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.facts div{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;color:var(--mut);background:var(--bg)}
+.facts b{display:block;font-size:24px;color:var(--ink);margin-bottom:4px}
+
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+
+button{font:inherit;font-size:16px;cursor:pointer;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:6px;padding:10px 20px;margin:10px 8px 0 0;transition:background .15s,color .15s}
+button:hover:not(:disabled){background:var(--soft)}
+button.pri{background:var(--acc);color:var(--on);font-weight:600}
+button.pri:hover:not(:disabled){background:#2c2c2c}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+
+.chicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:14px 0}
+.chicks button{text-align:left;margin:0;padding:14px 16px;font-size:15.5px;line-height:1.5;border-color:var(--line);color:var(--ink)}
+.chicks button.sel{border:2px solid var(--ink);background:var(--soft)}
+.chicks small{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;font-weight:500}
+.ok{background:var(--card)!important;border:2px solid var(--ink)!important;color:var(--ink)!important}
+.bad{background:var(--soft)!important;border:1.5px dashed var(--mut)!important;color:var(--mut)!important}
+
+.sim{position:relative;height:300px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden;margin:14px 0}
+.sim span{position:absolute;font-size:24px;line-height:1;transform:translate(-50%,-50%);transition:left .6s,top .6s;user-select:none}
+.sim b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:2px dashed var(--ink);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:26px;line-height:1;user-select:none}
+
+.ctrl-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-top:12px}
+label{display:block;margin:10px 0;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--ink);margin-top:6px;height:8px}
+input[type=checkbox],input[type=radio]{transform:scale(1.2);margin-right:6px;accent-color:var(--ink)}
+input[type=number]{width:130px;font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+
+.grid-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 24px;margin:14px 0}
+.row-in{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+.fb{margin:14px 0 0;padding:12px 16px;border-radius:6px;font-size:16px;border:1px solid var(--line);background:var(--soft)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 16px;border-color:var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border:1.5px solid currentColor;border-radius:4px;margin-right:6px}
+.next-bar{display:flex;justify-content:flex-end;margin-top:20px}
+.count-pill{display:inline-block;font-size:14px;font-weight:600;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--soft);margin-left:8px}
+
+@media(max-width:640px){
+  nav{justify-content:flex-start}
+  body{font-size:16px}
+  h1{font-size:25px}
+  .card{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){.sim span{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Các phần của hồ sơ">
+  <a href="#mo-ho-so">Mở hồ sơ</a>
+  <a href="#vu-1">Vụ 1: Con giống</a>
+  <a href="#vu-2">Vụ 2: Úm gà</a>
+  <a href="#vu-3">Vụ 3: Phòng bệnh</a>
+  <a href="#tong-ket">Tổng kết</a>
+</nav>
+
+<main>
+<section id="mo-ho-so">
+  <h1>Lứa gà của bác Hùng: vì sao hao hụt gần 30%?</h1>
+  <p class="sub">Vai trò: Tư vấn viên kỹ thuật chăn nuôi. Điều tra 3 vụ việc, loại bỏ yếu tố gây nhiễu và lập Hồ sơ tư vấn cho lô nuôi mới.</p>
+  <div class="card">
+    <h2>Dữ kiện ban đầu</h2>
+    <div class="facts">
+      <div><b>80 m²</b>Diện tích vườn</div>
+      <div><b>≤ 25 m²</b>Tối đa làm chuồng</div>
+      <div><b>20 triệu</b>Tổng vốn đầu tư</div>
+      <div><b>100 con</b>Gà con mua ở chợ</div>
+      <div><b>≈ 30%</b>Hao hụt sau 3 tuần</div>
+    </div>
+    <p>Mục đích: nuôi gà thả vườn chủ yếu bán thịt, thỉnh thoảng có trứng cho gia đình. Nuôi vào mùa mưa.</p>
+  </div>
+  <div class="card">
+    <h2>Quy trình làm việc</h2>
+    <p>Mỗi vụ việc thực hiện theo 4 bước: Đọc dữ kiện → Nêu giả thuyết → Đối chiếu kiến thức → Kết luận nguyên nhân chính. Ghi kết quả vào Phiếu học tập số 2.</p>
+    <button class="pri" onclick="location.hash='vu-1'">Bắt đầu Vụ 1 →</button>
+  </div>
+</section>
+
+<section id="vu-1" hidden>
+  <h1>Vụ 1: Con giống</h1>
+  <div class="card">
+    <h2>Hồ sơ vụ việc</h2>
+    <ul>
+      <li>Bác mua 100 gà con ở chợ vì giá rẻ hơn nơi khác.</li>
+      <li>Người bán không có giấy kiểm dịch, không rõ nguồn trứng giống.</li>
+      <li>Khi nhận: cỡ không đều, vài con rốn ướt, vài con đi xiêu vẹo.</li>
+      <li>Người bán nói “giống công nghiệp lớn nhanh, nuôi chắc ăn”.</li>
+      <li>Bác chọn đàn lông vàng vì “nhìn đẹp”.</li>
+    </ul>
+    <div class="note">Câu hỏi: Chi tiết nào cho thấy chất lượng gà con có vấn đề, và chi tiết nào chỉ là yếu tố gây nhiễu?</div>
+  </div>
+
+  <div class="card">
+    <h2>So sánh 3 nhóm giống gà</h2>
+    <div class="wrap">
+      <table>
+        <tr><th>Tiêu chí</th><th>Gà thịt</th><th>Gà trứng</th><th>Gà kiêm dụng</th></tr>
+        <tr><td>Hướng sản xuất</td><td>Thịt</td><td>Trứng</td><td>Thịt và trứng</td></tr>
+        <tr><td>Sinh trưởng</td><td>Nhanh, xuất chuồng ~5–7 tuần</td><td>Bắt đầu đẻ ~18–20 tuần</td><td>Chậm hơn, nuôi ~3–4 tháng</td></tr>
+        <tr><td>Thích nghi, chăm sóc</td><td>Kém, cần chuồng kín, chăm kĩ</td><td>Nhạy với môi trường, khẩu phần theo giai đoạn</td><td>Chịu kham khổ, dễ nuôi nông hộ</td></tr>
+        <tr><td>Ví dụ</td><td>Ross 308, Cobb 500</td><td>ISA Brown, Lohmann Brown</td><td>Gà Ri, Tam Hoàng</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Thực hành: Chọn gà con khỏe <span class="count-pill" id="cnt">Đã chọn: 0 / 5</span></h2>
+    <p>Chọn đúng <b>5 con khỏe</b> trong lô 10 con, sau đó bấm Kiểm tra.</p>
+    <div class="chicks" id="chicks"></div>
+    <button class="pri" id="chk">Kiểm tra</button>
+    <button id="rst">Làm lại</button>
+    <div id="chkres" class="fb" hidden></div>
+    <div class="next-bar" id="next-v2" hidden>
+      <button class="pri" onclick="location.hash='vu-2'">Tiếp tục sang Vụ 2 →</button>
+    </div>
+  </div>
+</section>
+
+<section id="vu-2" hidden>
+  <h1>Vụ 2: Úm và nuôi dưỡng</h1>
+  <div class="card">
+    <h2>Nhật ký úm 7 ngày đầu</h2>
+    <ul>
+      <li>Mưa liên tục; chuồng một mặt hở, gió lùa buổi tối.</li>
+      <li>Nền chuồng là lớp trấu ẩm, ít thay.</li>
+      <li>Một bóng đèn sưởi treo cao; ban đêm lạnh.</li>
+      <li>Gà dồn đống, kêu nhiều, phân lỏng; nhiều con yếu dần.</li>
+      <li>Ngày thứ 4 bác đổi sang loại cám khác.</li>
+      <li>Nước uống để ngoài, lạnh.</li>
+    </ul>
+    <div class="note">Câu hỏi: Đổi cám xảy ra trước hay sau khi gà bất thường? Gà dồn đống cho biết điều gì?</div>
+  </div>
+
+  <div class="card">
+    <h2>3 giai đoạn nuôi gà thả vườn lông màu</h2>
+    <div class="wrap">
+      <table>
+        <tr><th>Giai đoạn</th><th>Yêu cầu kĩ thuật chính</th></tr>
+        <tr><td>Úm (tuần 1–3)</td><td>32–34 °C tuần đầu, giảm 2–3 °C mỗi tuần; nền khô; che gió lùa; nước sạch, thức ăn mịn giàu đạm.</td></tr>
+        <tr><td>Gà choai (tuần 4–8)</td><td>Giảm dần sưởi, tăng thức ăn, mở rộng diện tích, cho ra sân thả dần, tiêm phòng theo lịch thú y.</td></tr>
+        <tr><td>Trưởng thành (từ tuần 9)</td><td>~110 g thức ăn/con/ngày (tham khảo), mật độ hợp lí, vệ sinh máng và nền chuồng.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Mô phỏng úm (tuần 1)</h2>
+    <div class="sim" id="sim" aria-live="polite"></div>
+    <div class="ctrl-box">
+      <label>Nhiệt độ đèn sưởi: <b id="tv">28</b> °C<input type="range" id="t" min="24" max="40" value="28"></label>
+      <label><input type="checkbox" id="d" checked> Gió lùa vào chuồng</label>
+      <label><input type="checkbox" id="w" checked> Nền chuồng ẩm</label>
+    </div>
+    <div id="simout" class="fb"></div>
+    <button id="log">Ghi lần thử</button>
+    <div class="wrap" style="margin-top:14px">
+      <table id="logt" hidden>
+        <thead><tr><th>Nhiệt độ</th><th>Gió lùa</th><th>Nền ẩm</th><th>Hành vi đàn gà</th><th>Mức ổn định</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="note">Thử ít nhất 3 phương án rồi ghi lại phương án úm tốt nhất và lí do.</div>
+  </div>
+
+  <div class="card">
+    <h2>Công cụ kiểm tra số liệu</h2>
+    <p>Tự tính trước bằng bảng tra, sau đó nhập kết quả để đối chiếu. Mật độ trưởng thành 5 con/m²; thức ăn 110 g/con/ngày; giá giả định: giống 15.000 đ/con, thức ăn 14.000 đ/kg (5,5 kg/con cả chu kì), chuồng 250.000 đ/m², thú y 8.000 đ/con.</p>
+    <div class="grid-in">
+      <div class="row-in"><label for="n">Quy mô đàn (con)</label><input type="number" id="n" min="1" value="120"></div>
+      <div class="row-in"><label for="a">Diện tích chuồng tối thiểu (m²)</label><input type="number" id="a" step="0.1"></div>
+      <div class="row-in"><label for="f">Thức ăn mỗi ngày (kg)</label><input type="number" id="f" step="0.1"></div>
+      <div class="row-in"><label for="c">Tổng chi phí (triệu đồng)</label><input type="number" id="c" step="0.1"></div>
+    </div>
+    <button class="pri" id="cal">Kiểm tra</button>
+    <div id="calres" style="margin-top:14px"></div>
+  </div>
+
+  <div class="next-bar">
+    <button class="pri" onclick="location.hash='vu-3'">Tiếp tục sang Vụ 3 →</button>
+  </div>
+</section>
+
+<section id="vu-3" hidden>
+  <h1>Vụ 3: Phòng bệnh</h1>
+  <div class="card">
+    <h2>Hồ sơ vụ việc</h2>
+    <ul>
+      <li>Từ tuần 2, nhiều gà bỏ ăn, xù lông, một số chết đột ngột.</li>
+      <li>Đàn chưa tiêm vaccine; không có hố sát trùng.</li>
+      <li>Người và dụng cụ hàng xóm ra vào tự do, dùng chung máng với đàn vịt.</li>
+      <li>Bác tự mua thuốc về dùng và định bán chạy số gà ốm.</li>
+      <li>Bác nghĩ “do thời tiết thay đổi”.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Bệnh thường gặp</h2>
+    <div class="wrap">
+      <table>
+        <tr><th>Bệnh</th><th>Dấu hiệu</th><th>Phòng</th></tr>
+        <tr><td>Newcastle</td><td>Bỏ ăn, phân xanh trắng, khó thở</td><td rowspan="3">Tiêm vaccine theo hướng dẫn thú y; sát trùng; kiểm soát người, dụng cụ ra vào; cách ly gà ốm</td></tr>
+        <tr><td>Gumboro</td><td>Tiêu chảy phân trắng, xù lông ở gà con</td></tr>
+        <tr><td>Cúm gia cầm</td><td>Chết nhanh, mào tím</td></tr>
+        <tr><td>Cầu trùng</td><td>Phân sáp lẫn máu</td><td>Giữ nền chuồng khô, thay lót, vệ sinh</td></tr>
+      </table>
+    </div>
+    <div class="note">Nguyên tắc khi nghi có dịch nguy hiểm: cách ly, không bán chạy, không tự ý dùng thuốc, báo cán bộ thú y.</div>
+  </div>
+
+  <div id="cases"></div>
+
+  <div class="next-bar">
+    <button class="pri" onclick="location.hash='tong-ket'">Sang phần Tổng kết →</button>
+  </div>
+</section>
+
+<section id="tong-ket" hidden>
+  <h1>Tổng kết</h1>
+  <div class="card">
+    <h2>Chuỗi điều tra</h2>
+    <p>Nguồn giống không bảo đảm (Vụ 1) → Úm sai: lạnh, gió lùa, nền ẩm (Vụ 2) → Thiếu phòng bệnh và an toàn sinh học (Vụ 3). Màu lông, đổi cám và thời tiết là yếu tố gây nhiễu.</p>
+  </div>
+  <div class="card">
+    <h2>Tự đánh giá (1 = chưa đạt, 2 = đạt, 3 = tốt)</h2>
+    <div id="self"></div>
+    <button class="pri" id="selfb">Xem kết quả</button>
+    <div id="selfres" class="fb" hidden></div>
+  </div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),V=['mo-ho-so','vu-1','vu-2','vu-3','tong-ket'];
+function route(){
+  let h=location.hash.slice(1);
+  if(!V.includes(h))h=V[0];
+  V.forEach(v=>{
+    $('#'+v).hidden=v!==h;
+    $('nav a[href="#'+v+'"]').classList.toggle('on',v===h);
+  });
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+/* Vụ 1: chọn gà con */
+const CH=[
+  [1,'Mắt sáng, chạy nhanh, lông vàng nhạt khô bông, rốn khô kín, chân thẳng.','Đạt đủ tiêu chí ngoại hình.'],
+  [0,'Lông vàng rực rất “đẹp”, nhưng rốn còn ướt, lông dính bết.','Màu lông không nói lên sức khỏe; rốn ướt dễ nhiễm khuẩn.'],
+  [1,'Lông nâu xỉn, mắt sáng, nhanh nhẹn, rốn khô kín, chân thẳng.','Màu không đẹp nhưng đủ tiêu chí sức khỏe.'],
+  [0,'Đi xiêu vẹo, chân khoèo, vẫn kêu to.','Chân dị tật, đứng không vững.'],
+  [1,'Mắt tròn sáng, lông khô bông, rốn khô, đứng vững.','Đạt tiêu chí.'],
+  [0,'Mắt lờ đờ, đứng rụt cổ, lông ướt xẹp.','Mắt lờ đờ, rụt cổ: dấu hiệu gà yếu hoặc bệnh.'],
+  [1,'Nhanh nhẹn, lông bông, rốn khô, cỡ bằng cả đàn.','Đạt, đồng đều với đàn.'],
+  [0,'Nhỏ hơn hẳn, hay ngồi bệt, rốn hở.','Nhỏ yếu, rốn hở dễ nhiễm khuẩn.'],
+  [1,'Mắt sáng, chân thẳng, lông khô, rốn kín.','Đạt tiêu chí.'],
+  [0,'Thở mạnh, mắt nhắm, bụng to.','Bất thường về hô hấp, tiêu hóa.']
+];
+const box=$('#chicks'),sel=new Set();
+function drawCh(done){
+  box.innerHTML='';
+  $('#cnt').textContent='Đã chọn: '+sel.size+' / 5';
+  CH.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.innerHTML='<b>Con '+(i+1)+'</b><br>'+c[1]+(done?'<small><span class="tag">'+(c[0]?'Khỏe':'Yếu')+'</span>'+c[2]+'</small>':'');
+    if(sel.has(i))b.classList.add('sel');
+    if(done){b.classList.add(c[0]?'ok':'bad');b.disabled=true}
+    b.onclick=()=>{sel.has(i)?sel.delete(i):sel.size<5&&sel.add(i);drawCh(false)};
+    box.appendChild(b);
+  });
+}
+drawCh(false);
+$('#chk').onclick=()=>{
+  const r=$('#chkres');let g=0;sel.forEach(i=>g+=CH[i][0]);r.hidden=false;
+  if(sel.size<5){r.className='fb';r.textContent='Hãy chọn đủ 5 con.';return}
+  r.className='fb '+(g===5?'ok':'');
+  r.textContent='Bạn chọn đúng '+g+'/5 gà khỏe. '+(g===5?'Chính xác: bạn dựa vào mắt, lông, rốn, chân chứ không dựa vào màu lông.':'Xem lại: màu lông đẹp không phải căn cứ chọn giống.');
+  drawCh(true);
+  $('#next-v2').hidden=false;
+};
+$('#rst').onclick=()=>{sel.clear();$('#chkres').hidden=true;$('#next-v2').hidden=true;drawCh(false)};
+
+/* Vụ 2: mô phỏng úm */
+const sim=$('#sim'),chs=[];
+for(let i=0;i<24;i++){const s=document.createElement('span');s.textContent='🐤';sim.appendChild(s);chs.push(s)}
+sim.insertAdjacentHTML('beforeend','<b title="Đèn sưởi">💡</b>');
+let cur={};
+function upd(){
+  const t=+$('#t').value,d=$('#d').checked,w=$('#w').checked,te=t-(d?3:0);
+  $('#tv').textContent=t;
+  const m=te<31?0:te>35?2:1,R=[.2,.78,.98][m];
+  chs.forEach((s,i)=>{
+    const a=i*2.399;let r=Math.sqrt((i+.5)/24);
+    if(m===2)r=.68+.32*r;
+    s.style.left=50+44*R*r*Math.cos(a)+'%';
+    s.style.top=50+40*R*r*Math.sin(a)+'%';
+  });
+  const sc=Math.round(Math.max(5,100-Math.abs(te-33)*9-(w?15:0)-(d?8:0)));
+  const beh=['Dồn đống sát nguồn nhiệt, kêu nhiều (đang lạnh)','Rải đều, ăn uống bình thường (nhiệt độ phù hợp)','Tản xa nguồn nhiệt, há mỏ thở (đang nóng)'][m];
+  cur={t,d,w,beh,sc};
+  const o=$('#simout');
+  o.className='fb '+(sc>=85?'ok':'');
+  o.innerHTML='<b>'+beh+'.</b> Nhiệt độ hiệu dụng: '+te+' °C (đích 32–34 °C). Mức ổn định: <b>'+sc+'%</b>, hao hụt dự báo ~'+Math.round((100-sc)*.5)+'%.';
+}
+['t','d','w'].forEach(k=>$('#'+k).addEventListener('input',upd));upd();
+$('#log').onclick=()=>{
+  $('#logt').hidden=false;
+  const tb=$('#logt tbody');
+  if(tb.rows.length>=6)tb.deleteRow(0);
+  tb.insertAdjacentHTML('beforeend','<tr><td>'+cur.t+' °C</td><td>'+(cur.d?'Có':'Không')+'</td><td>'+(cur.w?'Có':'Không')+'</td><td>'+cur.beh+'</td><td>'+cur.sc+'%</td></tr>');
+};
+
+/* Công cụ kiểm tra số liệu */
+$('#cal').onclick=()=>{
+  const n=+$('#n').value;if(!(n>0))return;
+  const A=n/5,F=n*.11,C=(n*15000+n*5.5*14000+A*250000+n*8000)/1e6;
+  const v=(id,x,tol)=>{
+    const u=$(id).value;
+    if(u==='')return'<td>Chưa nhập</td>';
+    return Math.abs(u-x)<=tol?'<td><b>Đúng</b></td>':'<td>Chưa đúng</td>';
+  };
+  $('#calres').innerHTML='<div class="wrap"><table><tr><th>Đại lượng</th><th>Công thức</th><th>Kết quả của em</th><th>Đáp số</th></tr>'+
+  '<tr><td>Diện tích chuồng</td><td>số con ÷ 5</td>'+v('#a',A,A*.03)+'<td>'+A.toFixed(1)+' m²</td></tr>'+
+  '<tr><td>Thức ăn/ngày</td><td>số con × 0,11</td>'+v('#f',F,F*.03)+'<td>'+F.toFixed(1)+' kg</td></tr>'+
+  '<tr><td>Tổng chi phí</td><td>giống + thức ăn + chuồng + thú y</td>'+v('#c',C,.2)+'<td>'+C.toFixed(1)+' triệu</td></tr></table></div>'+
+  '<div class="fb '+(A<=25&&C<=20?'ok':'')+'">'+(A<=25?'Diện tích ≤ 25 m²: Đạt. ':'Vượt 25 m²: Phải giảm quy mô. ')+(C<=20?'Chi phí ≤ 20 triệu: Đạt.':'Vượt vốn 20 triệu: Phải điều chỉnh.')+'</div>';
+};
+
+/* Vụ 3: ca bệnh rẽ nhánh */
+const CASES=[
+  {n:'Ca A: Gà 3 tuần tuổi, phân lẫn máu, nền chuồng ẩm, ủ rũ',s:[
+    {q:'Việc làm ngay là gì?',o:[
+      ['Thay lót khô, vệ sinh, tách gà bệnh, hỏi cán bộ thú y',1,'Đúng hướng: nền ẩm tạo điều kiện cho cầu trùng; tách gà bệnh để hạn chế lây.'],
+      ['Bán chạy số gà ốm để đỡ lỗ',0,'Sai: bán gà ốm làm lây bệnh và vi phạm quy định.'],
+      ['Tự mua kháng sinh, cho uống theo trí nhớ',0,'Sai: không đúng thuốc, đúng liều có thể vô hiệu hoặc gây hại; cần hướng dẫn của thú y.']
+    ]},
+    {q:'Để lứa sau không lặp lại?',o:[
+      ['Giữ nền khô, thay lót thường xuyên, không để máng nước tràn',1,'Đúng: kiểm soát độ ẩm nền là biện pháp phòng cầu trùng.'],
+      ['Chỉ đổi sang loại cám khác',0,'Đổi cám không xử lí nguyên nhân (nền ẩm).']
+    ]}
+  ]},
+  {n:'Ca B: Gà bỏ ăn, phân xanh trắng, khó thở, vài con chết đột ngột; đàn chưa tiêm',s:[
+    {q:'Việc đầu tiên là gì?',o:[
+      ['Cách ly gà ốm, hạn chế ra vào, báo ngay cán bộ thú y',1,'Đúng: nghi bệnh truyền nhiễm nguy hiểm thì phải cách ly và báo thú y.'],
+      ['Bán chạy gà ốm',0,'Sai: làm bệnh lây ra chợ và các hộ khác.'],
+      ['Tự ý dùng nhiều loại thuốc cùng lúc',0,'Sai: không đúng bệnh, có thể che dấu bệnh và gây hại.']
+    ]},
+    {q:'Xử lí gà chết thế nào?',o:[
+      ['Theo hướng dẫn của cán bộ thú y, không vứt bừa bãi',1,'Đúng: tránh phát tán mầm bệnh.'],
+      ['Vứt xuống ao, mương',0,'Sai: lan mầm bệnh ra môi trường.'],
+      ['Mang ra chợ bán',0,'Sai: nguy hiểm cho người tiêu dùng và lây dịch.']
+    ]}
+  ]}
+];
+const cs=$('#cases');let got={};
+function drawCases(){
+  cs.innerHTML='';got={};
+  CASES.forEach((c,ci)=>{
+    const d=document.createElement('div');d.className='card';
+    let h='<h2>'+c.n+'</h2>';
+    c.s.forEach((s,si)=>{
+      h+='<h3>Bước '+(si+1)+'. '+s.q+'</h3>';
+      s.o.forEach((o,oi)=>h+='<button class="opt" data-c="'+ci+'" data-s="'+si+'" data-o="'+oi+'">'+o[0]+'</button>');
+      h+='<div id="fb'+ci+si+'"></div>';
+    });
+    h+='<div id="sum'+ci+'" class="fb ok" hidden></div><button class="rstc" data-c="'+ci+'" style="margin-top:12px">Làm lại ca này</button>';
+    d.innerHTML=h;cs.appendChild(d);
+  });
+}
+drawCases();
+cs.addEventListener('click',e=>{
+  const rb=e.target.closest('.rstc');
+  if(rb){
+    const ci=+rb.dataset.c;delete got[ci];
+    document.querySelectorAll('.opt[data-c="'+ci+'"]').forEach(x=>{x.disabled=false;x.classList.remove('ok','bad')});
+    CASES[ci].s.forEach((_,si)=>$('#fb'+ci+si).innerHTML='');
+    $('#sum'+ci).hidden=true;return;
+  }
+  const b=e.target.closest('.opt');if(!b)return;
+  const ci=+b.dataset.c,si=+b.dataset.s,oi=+b.dataset.o,o=CASES[ci].s[si].o[oi];
+  document.querySelectorAll('.opt[data-c="'+ci+'"][data-s="'+si+'"]').forEach(x=>x.disabled=true);
+  b.classList.add(o[1]?'ok':'bad');
+  $('#fb'+ci+si).innerHTML='<div class="fb '+(o[1]?'ok':'bad')+'"><span class="tag">'+(o[1]?'Đúng':'Sai')+'</span>'+o[2]+'</div>';
+  (got[ci]=got[ci]||{})[si]=o[1];
+  if(Object.keys(got[ci]).length===CASES[ci].s.length){
+    const k=Object.values(got[ci]).reduce((a,b)=>a+b,0),m=$('#sum'+ci);
+    m.hidden=false;m.textContent='Kết quả: '+k+'/'+CASES[ci].s.length+' bước đúng.';
+  }
+});
+
+/* Tổng kết: tự đánh giá */
+const SELF=[
+  'Em phân biệt được 3 nhóm giống gà và nêu được tiêu chí chọn gà con khỏe.',
+  'Em chỉ ra được nguyên nhân chính và loại được yếu tố gây nhiễu trong một vụ việc.',
+  'Em tự tính được diện tích chuồng, thức ăn, chi phí cho quy mô của nhóm.',
+  'Em nêu được biện pháp phòng bệnh và cách xử lí khi nghi có dịch.',
+  'Em đã hợp tác với nhóm và đóng góp phần việc của mình một cách trung thực.'
+];
+$('#self').innerHTML=SELF.map((t,i)=>'<p style="margin-bottom:14px">'+t+'<br>'+[1,2,3].map(v=>'<label style="display:inline;margin-right:20px"><input type="radio" name="s'+i+'" value="'+v+'"> '+v+'</label>').join('')+'</p>').join('');
+$('#selfb').onclick=()=>{
+  let s=0,n=0;
+  SELF.forEach((_,i)=>{const r=document.querySelector('input[name="s'+i+'"]:checked');if(r){s+=+r.value;n++}});
+  const o=$('#selfres');o.hidden=false;
+  if(n<5){o.className='fb';o.textContent='Hãy chọn mức cho cả 5 tiêu chí.';return}
+  o.className='fb ok';
+  o.textContent='Tổng '+s+'/15. '+(s>=13?'Rất tốt: em nắm chắc cả chuỗi điều tra.':s>=9?'Đạt: ôn lại tiêu chí em chấm thấp nhất.':'Nên quay lại các vụ việc và thử lại phần thực hành.');
+};
+</script>
+</body>
+</html>
